@@ -49,9 +49,10 @@ export function Visit() {
           </Reveal>
           <Reveal delay={0.1}>
             <Row icon="☎️" label="Contact">
-              {e.contactName || e.contactEmail || e.contactPhone || e.instagram ? (
+              {e.contactName || e.contactAddress || e.contactEmail || e.contactPhone || e.instagram ? (
                 <ul className="space-y-0.5 text-sm">
                   {e.contactName && <li>{e.contactName}</li>}
+                  {e.contactAddress && <li className="font-semibold text-ink/75">{e.contactAddress}</li>}
                   {e.contactEmail && <li><a className="underline" href={`mailto:${e.contactEmail}`}>{e.contactEmail}</a></li>}
                   {e.contactPhone && <li><a className="underline" href={`tel:${e.contactPhone}`}>{e.contactPhone}</a></li>}
                   {e.instagram && <li><a className="underline" href={e.instagram} target="_blank" rel="noreferrer">Instagram ↗</a></li>}

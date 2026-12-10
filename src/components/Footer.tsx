@@ -1,9 +1,11 @@
 import { NAV } from './Nav';
 import { TOTAL_SPARKS, useFoundCount } from '../spark';
+import { useContent } from '../store';
 import { Warli } from '../scenes/ArrivalScene';
 
 export function Footer() {
   const found = useFoundCount();
+  const { content } = useContent();
   return (
     <footer className="relative overflow-hidden bg-[#2a1744] pt-16 pb-10 text-[#fff7e8]">
       <div className="pat-jaali absolute inset-0 opacity-50" aria-hidden="true" />
@@ -15,7 +17,9 @@ export function Footer() {
           <div>
             <p className="font-display text-4xl">Anandmela <span className="text-[#ffd36b]">2026</span></p>
             <p className="font-display text-xl text-[#ffd36b]">Indian Wonderland</p>
+            <p className="mt-1 font-display text-lg">Come for the fun. Stay for the joy.</p>
             <p className="mt-3 max-w-md font-semibold text-[#fff7e8]/80">An annual initiative by the Social Service Forum, Ahmedabad University – a day of games, creativity, learning and joy for children from NGOs.</p>
+            {content.event.timings && <p className="mt-3 inline-flex rounded-full border-2 border-[#ffd36b] px-3 py-1 text-xs font-extrabold text-[#ffd36b]">⏰ Timings: {content.event.timings}</p>}
             <svg viewBox="0 0 400 40" className="mt-4 h-8 w-64" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <Warli key={i} x={14 + i * 28} y={26} s={0.4} />)}</svg>
           </div>
           <nav aria-label="Footer">
@@ -33,7 +37,7 @@ export function Footer() {
         </div>
         <div className="mt-10 border-t border-[#fff7e8]/20 pt-6 text-xs font-semibold text-[#fff7e8]/65">
           <p>All regional environments, stalls and passport designs on this site are concept illustrations of proposed decorations, not photographs. Cultural information is general background research and does not describe confirmed event activities. Club names, allocations, dates and venue details are shown only once confirmed by the organisers. The India map is simplified and for illustration only.</p>
-          <p className="mt-2">© 2026 Social Service Forum, Ahmedabad University.</p>
+          <p className="mt-2">Made with joy &amp; lots of teamwork. © 2026 Social Service Forum, Ahmedabad University.</p>
         </div>
       </div>
     </footer>

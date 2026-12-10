@@ -20,9 +20,14 @@ export interface EventInfo {
   campusMapUrl: string;
   guidelines: string[];
   contactName: string;
+  contactAddress: string;
   contactEmail: string;
   contactPhone: string;
   instagram: string;
+  /** Get Involved form links. Empty = “To be announced” on the site (official SSF-approved forms only). */
+  volunteerUrl: string;
+  stallUrl: string;
+  donateUrl: string;
 }
 
 export type ClubStatus = 'placeholder' | 'concept' | 'confirmed';
@@ -87,17 +92,21 @@ export const TBA = 'To be announced';
 const event: EventInfo = {
   date: '',
   dateLabel: '',
-  timings: '',
+  timings: '6:00 PM – 8:00 PM',
   venue: '',
   registrationUrl: '',
   registrationNote: '',
   entry: '',
   campusMapUrl: '',
   guidelines: [],
-  contactName: '',
+  contactName: 'Social Service Forum (SSF)',
+  contactAddress: 'Ahmedabad University, Ahmedabad, Gujarat, India',
   contactEmail: '',
   contactPhone: '',
   instagram: '',
+  volunteerUrl: '',
+  stallUrl: '',
+  donateUrl: '',
 };
 
 const regionCycle: RegionId[] = ['north', 'south', 'east', 'west'];
@@ -165,11 +174,16 @@ const gallery: GalleryItem[] = [
 ];
 
 const faqs: Faq[] = [
-  { q: 'What is Anandmela?', a: 'Anandmela is an annual flagship initiative of the Social Service Forum at Ahmedabad University. Children from different NGOs are welcomed to the campus for a day of games, creative activities, learning, food, talent showcases and fun.' },
+  { q: 'What is Anandmela?', a: 'Anandmela is the annual flagship event organised by the Social Service Forum at Ahmedabad University, bringing children from various NGOs and the university community together for a day of fun and shared experiences – games, creative activities, learning, food, entertainment and talent showcases.' },
+  { q: 'Who organises Anandmela?', a: 'Anandmela is organised by the Social Service Forum (SSF) at Ahmedabad University, with support from student volunteers and the university community.' },
   { q: 'What is the theme for 2026?', a: 'Indian Wonderland. The campus will be transformed into four regional zones – North India, South India, East & Northeast India and West India – each with its own decorations, colours and cultural installations.' },
   { q: 'What do the university clubs do?', a: 'Clubs are distributed across the four regions. Each club explores the states of its region, finds a unique cultural, historical, geographical or traditional element, connects it to its own expertise and creates an interactive stall or experience for children.' },
-  { q: 'When and where is the event?', a: 'The official date, timings and venue details will be published here once confirmed by the organisers.' },
+  { q: 'When and where is the event?', a: 'Anandmela 2026 will run from 6:00 PM to 8:00 PM. The official date and venue details will be published here once confirmed by the organisers.' },
   { q: 'How can an NGO register?', a: 'Registration details will be shared here once they are confirmed. You can also use the contact details in the Visit section when they are published.' },
+  { q: 'How can I volunteer?', a: 'Use the Volunteer registration link in the Get Involved section. The official form will contain the details and instructions for volunteers.' },
+  { q: 'Can I register a stall?', a: 'Yes. Interested individuals, student groups and businesses can use the Stall registration link in the Get Involved section, subject to the event\'s stall guidelines and availability.' },
+  { q: 'How can I contribute?', a: 'You can contribute through approved monetary or in-kind donations – they help us arrange activities, materials, refreshments and gifts for the children. Please use the official contribution information shared by SSF in the Get Involved section.' },
+  { q: 'Where can I find event updates?', a: 'Follow the Social Service Forum\'s official communication channels for confirmed dates, venue details and announcements.' },
   { q: 'Are the pictures on this website real photographs?', a: 'No. The environments shown are concept illustrations and are labelled as concept previews. Real photographs will be added only when they are available.' },
 ];
 

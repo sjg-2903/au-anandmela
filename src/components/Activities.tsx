@@ -12,6 +12,16 @@ const ART: Record<ActivityCategory, ActivityArtKey> = {
   Storytelling: 'story', 'Cultural activities': 'culture', 'Creative workshops': 'workshop', 'Talent showcases': 'talent',
 };
 const BG = ['#ffd36b', '#ffb3d1', '#b8e6c8', '#c6b8f0', '#ffc9a3', '#9fdcf0', '#f6e27a', '#ffa8a8'];
+
+/** High-level “what’s in store” highlights of the Anandmela experience. */
+const IN_STORE = [
+  { i: '🎯', t: 'Games & Challenges', d: 'Fun, interactive games that bring out everyone’s playful side.' },
+  { i: '🍿', t: 'Food & Treats', d: 'A range of food stalls and refreshments to enjoy throughout the day.' },
+  { i: '🎨', t: 'Creative Activities', d: 'Hands-on experiences that invite children to make, imagine and explore.' },
+  { i: '🎭', t: 'Entertainment', d: 'Performances, surprises and moments that make the day special.' },
+  { i: '🛍️', t: 'Stalls & Discoveries', d: 'Explore a colourful mix of stalls, products and experiences.' },
+  { i: '💛', t: 'Togetherness', d: 'Most importantly, a chance to connect, participate and create memories.' },
+];
 const REG_COL: Record<RegionId, string> = { north: '#2a5fa8', south: '#d9541e', east: '#0f8a5f', west: '#e0218a' };
 
 export function Activities() {
@@ -33,7 +43,24 @@ export function Activities() {
           <SectionTitle kicker="What children can experience" title={<>A day of <span className="text-rani">doing, making &amp; discovering</span></>} sub="Games, creativity, food, music, stories and the stage. Pick an activity to see how it could fit into the four worlds." />
           <ConceptTag>Ideas only until clubs confirm</ConceptTag>
         </div>
-        <div className="mt-8 flex flex-wrap items-center gap-2" role="group" aria-label="Filter activities by region">
+
+        <div className="mt-12">
+          <Reveal><h3 className="font-display text-3xl">Step into the Anandmela experience</h3></Reveal>
+          <Reveal delay={0.08}><p className="mt-2 max-w-2xl font-semibold text-ink/75">Play, explore, celebrate – a lively fairground filled with little discoveries, big smiles and something for everyone.</p></Reveal>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+            {IN_STORE.map((x, i) => (
+              <Reveal key={x.t} delay={i * 0.05}>
+                <div className="sticker-sm flex h-full flex-col gap-2 bg-white p-4">
+                  <span className="grid h-11 w-11 place-items-center rounded-full border-[3px] border-ink bg-[#fff3b0] text-xl">{x.i}</span>
+                  <p className="font-display text-lg leading-tight">{x.t}</p>
+                  <p className="text-sm font-semibold text-ink/70">{x.d}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-wrap items-center gap-2" role="group" aria-label="Filter activities by region">
           <span className="text-sm font-extrabold tracking-wider uppercase">Show ideas for:</span>
           <button className="chip" aria-pressed={reg === 'all'} onClick={() => setReg('all')}>Everywhere</button>
           {REGIONS.map((r) => <button key={r.id} className="chip" aria-pressed={reg === r.id} onClick={() => setReg(r.id)}>{r.short}</button>)}

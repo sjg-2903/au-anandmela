@@ -49,6 +49,11 @@ section[id] { scroll-margin-top: 70px; }
 .chip[aria-pressed="true"], .chip.on { background: var(--color-ink); color: #fff; }
 .tag-concept { background: #fff3b0; border: 2px dashed var(--color-ink); color: var(--color-ink); font-weight: 800; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; padding: .15rem .55rem; border-radius: 999px; }
 
+/* ---------- Marquee strip ---------- */
+.marquee { overflow: hidden; }
+.marquee-track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
 /* ---------- Patterns ---------- */
 .pat-dots { background-image: radial-gradient(currentColor 1.6px, transparent 1.8px); background-size: 16px 16px; }
 .pat-jaali {
