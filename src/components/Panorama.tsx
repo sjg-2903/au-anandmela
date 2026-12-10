@@ -40,7 +40,7 @@ export function Panorama() {
           <motion.div style={{ opacity: hint }}>
             <p className="kicker text-[#ffd36b]">Welcome to Indian Wonderland</p>
             <h2 className="font-display mt-3 text-[clamp(2rem,6vw,5rem)] leading-none text-[#fff7e8]" style={{ textShadow: '3px 3px 0 #2a1744, -2px -2px 0 #2a1744, 2px -2px 0 #2a1744, -2px 2px 0 #2a1744' }}>Travel through four worlds</h2>
-            <p className="mt-3 inline-block rounded-full bg-[#2a1744]/80 px-4 py-1.5 text-sm font-bold text-[#fff7e8]">Anandmela 2026 · {content.event.dateLabel || `Date: ${TBA}`}</p>
+            <p className="mt-3 inline-block rounded-full bg-[#2a1744]/80 px-4 py-1.5 text-sm font-bold text-[#fff7e8]">Anandmela 2026{content.event.timings ? ` · ${content.event.timings}` : ''} · {content.event.dateLabel || `Date: ${TBA}`}</p>
           </motion.div>
         </div>
 

@@ -11,6 +11,7 @@ export const NAV = [
   { id: 'activities', label: 'Activities' },
   { id: 'passport', label: 'Passport' },
   { id: 'gallery', label: 'Gallery' },
+  { id: 'involve', label: 'Get Involved' },
   { id: 'visit', label: 'Visit' },
 ];
 

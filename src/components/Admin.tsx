@@ -153,9 +153,16 @@ export function Admin() {
               <Field label="Visitor guidelines" help="One guideline per line"><textarea rows={5} className={inputCls} value={e.guidelines.join('\n')} onChange={(ev) => setEv('guidelines', ev.target.value.split('\n').filter((l) => l.trim()))} /></Field>
               <div className="space-y-4">
                 {evField('contactName', 'Contact name')}
+                {evField('contactAddress', 'Contact address')}
                 {evField('contactEmail', 'Contact email')}
                 {evField('contactPhone', 'Contact phone')}
                 {evField('instagram', 'Instagram / social link (URL)')}
+              </div>
+              <div className="space-y-4">
+                <p className="text-xs font-extrabold tracking-wider uppercase text-rani">Get Involved links</p>
+                {evField('volunteerUrl', 'Volunteer form link (URL)', 'Leave blank until the official SSF-approved form is ready')}
+                {evField('stallUrl', 'Stall registration link (URL)')}
+                {evField('donateUrl', 'Contribution / donation link (URL)')}
               </div>
             </div>
           )}

@@ -33,6 +33,33 @@ const blocks = [
   { t: 'What it creates', c: '#0f8a8a', i: '🤝', p: 'Meaningful connections, spread happiness and make learning joyful – for the children, and for the university students who host them.' },
 ];
 
+const STRIP = ['A celebration of togetherness', 'Made possible by our community', 'Memories that stay'];
+
+const STATS = [
+  { b: '17.0', s: 'Previous edition' },
+  { b: '1,100+', s: 'Children at the previous edition' },
+  { b: '20+', s: 'Stalls planned for the upcoming edition' },
+];
+
+/** Scrolling celebration strip – the first set is readable, the second copy only completes the loop. */
+function Strip() {
+  return (
+    <div className="marquee bg-[#2a1744] py-3.5 text-[#fff7e8]">
+      <div className="marquee-track">
+        {[0, 1].map((k) => (
+          <div key={k} className="flex shrink-0" aria-hidden={k === 1 || undefined}>
+            {STRIP.map((s) => (
+              <span key={s} className="flex items-center gap-3 pr-12 text-sm font-extrabold tracking-[0.14em] uppercase">
+                <span className="text-[#ffd36b]">✦</span>{s}
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function About() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
@@ -40,8 +67,10 @@ export function About() {
   const y2 = useTransform(scrollYProgress, [0, 1], [-30, 70]);
   const rot = useTransform(scrollYProgress, [0, 1], [-12, 18]);
   return (
-    <section id="about" ref={ref} className="relative overflow-hidden bg-[#ffd9c4] pt-28 pb-24">
-      <Skyline color="#fff7e8" kind="scallop" />
+    <>
+      <Strip />
+      <section id="about" ref={ref} className="relative overflow-hidden bg-[#ffd9c4] pt-28 pb-24">
+        <Skyline color="#2a1744" kind="scallop" />
       <div className="pat-paisley absolute inset-0 opacity-80" aria-hidden="true" />
       <motion.div style={{ y: y1, rotate: rot }} className="pointer-events-none absolute -right-16 top-24 h-64 w-64 rounded-full bg-[#f6a21e]/40" aria-hidden="true" />
       <motion.div style={{ y: y2 }} className="pointer-events-none absolute -left-20 bottom-10 h-72 w-72 rounded-full bg-[#d81b78]/20" aria-hidden="true" />
@@ -58,7 +87,12 @@ export function About() {
           </Reveal>
           <Reveal delay={0.16}>
             <p className="mt-7 max-w-2xl text-xl leading-relaxed font-bold">
-              Anandmela is an annual initiative organised by the <b>Social Service Forum</b>, welcoming children from various NGOs for a day of games, creative activities, learning and fun. It aims to create meaningful connections, spread happiness and make learning joyful.
+              Anandmela is the annual flagship initiative of the <b>Social Service Forum</b> at Ahmedabad University. It brings children from various NGOs together for a vibrant day of games, activities, food, entertainment and shared experiences.
+            </p>
+          </Reveal>
+          <Reveal delay={0.22}>
+            <p className="mt-4 max-w-2xl font-semibold text-ink/80">
+              At its heart, Anandmela is about creating a welcoming space where every child can participate, explore something new and simply enjoy being a child. It is brought to life by student volunteers, the university community and everyone who believes in making meaningful memories together.
             </p>
           </Reveal>
           <div className="mt-9 grid gap-5 sm:grid-cols-3">
@@ -81,6 +115,28 @@ export function About() {
         </Reveal>
       </div>
 
+      <div className="relative mx-auto mt-16 max-w-7xl px-4 sm:px-6">
+        <Reveal>
+          <div className="sticker overflow-hidden bg-[#fff7e8]">
+            <div className="grid gap-8 p-7 sm:p-9 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+              <div>
+                <span className="kicker text-rani">More than a mela. A day to remember.</span>
+                <p className="font-display mt-4 text-[clamp(1.7rem,3.4vw,2.6rem)] leading-[1.15]">“The best celebrations are the ones we create together.”</p>
+                <p className="mt-3 max-w-xl font-semibold text-ink/75">A student-led initiative powered by kindness, teamwork and a whole lot of joy – bringing children, students and communities together for a day of laughter, discovery and unforgettable moments.</p>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-3">
+                {STATS.map((s) => (
+                  <div key={s.s} className="sticker-sm bg-white p-4">
+                    <b className="font-display block text-3xl text-[#1f8a4c]">{s.b}</b>
+                    <span className="mt-1 block text-xs font-semibold text-ink/60">{s.s}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+
       <div className="relative mx-auto mt-20 grid max-w-7xl gap-6 px-4 sm:px-6 md:grid-cols-2">
         <Reveal>
           <div className="sticker h-full overflow-hidden bg-[#2a1744] p-7 text-[#fff7e8]">
@@ -97,6 +153,7 @@ export function About() {
           </div>
         </Reveal>
       </div>
-    </section>
+      </section>
+    </>
   );
 }

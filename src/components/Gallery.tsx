@@ -40,7 +40,7 @@ export function Gallery() {
       <Spark id="lens" icon="📸" title="Say cheese" fact="Real photographs from the day will replace these concept illustrations – each one will be added by the organising committee." className="top-28 right-[5%]" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-5">
-          <SectionTitle kicker="Gallery" title={<>Snapshots from <span className="text-rani">Wonderland</span></>} sub="Illustrations show how the zones are imagined. Real photographs are shown only when the committee adds them." />
+          <SectionTitle kicker="The memories live on" title={<>A look back at the <span className="text-rani">joy</span></>} sub="Every edition leaves us with stories, smiles and moments worth revisiting. Illustrations show how the zones are imagined; real photographs are added only when the committee shares them." />
           <ConceptTag>Illustrations are concept previews</ConceptTag>
         </div>
         <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Gallery categories">

@@ -15,6 +15,7 @@ import { Campus } from './components/Campus';
 import { Activities } from './components/Activities';
 import { Passport } from './components/Passport';
 import { Gallery } from './components/Gallery';
+import { Involve } from './components/Involve';
 import { Visit } from './components/Visit';
 import { Footer } from './components/Footer';
 import { RegionWorld } from './components/RegionWorld';
@@ -68,6 +69,7 @@ function Site() {
             <Activities />
             <Passport />
             <Gallery />
+            <Involve />
             <Visit />
           </main>
           <Footer />
